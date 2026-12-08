@@ -210,15 +210,24 @@ section{padding:96px 0}
 
 /* ---------- Testimonials ---------- */
 #reviews{background:var(--cream-2)}
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.review{background:var(--paper);border-radius:var(--radius);padding:30px;position:relative}
+.reviews-wrap{display:flex;align-items:center;gap:14px}
+.reviews{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;flex:1;min-width:0;padding-bottom:4px;scrollbar-width:none}
+.reviews::-webkit-scrollbar{display:none}
+.review{background:var(--paper);border-radius:var(--radius);padding:30px;position:relative;flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start}
 .review .q{font-family:var(--heading);font-size:4rem;line-height:.6;color:var(--gold);height:28px}
 .review p{font-family:var(--heading);font-size:1.2rem;font-style:italic;margin:0 0 18px;line-height:1.45}
 .review .who{display:flex;align-items:center;gap:12px;font-size:.85rem}
 .review .av{width:40px;height:40px;border-radius:50%;background:var(--emerald);color:#fff;display:grid;place-items:center;font-family:var(--heading);font-size:1.2rem}
 .review .who small{display:block;color:var(--muted);font-size:.75rem}
 .stars{color:var(--gold);letter-spacing:2px;font-size:.85rem;margin-bottom:10px}
-@media (max-width:900px){.reviews{grid-template-columns:1fr}}
+.rev-nav{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--emerald-d);display:grid;place-items:center;cursor:pointer;transition:background .25s ease,color .25s ease,transform .25s ease}
+.rev-nav .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rev-nav:hover{background:var(--gold);color:#fff;transform:scale(1.06)}
+.rev-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.rev-dots button{width:9px;height:9px;border-radius:50%;border:0;background:var(--gold-l);cursor:pointer;padding:0;transition:background .25s ease,transform .25s ease}
+.rev-dots button.active{background:var(--gold);transform:scale(1.2)}
+@media (max-width:900px){.review{flex:0 0 calc((100% - 20px)/2)}}
+@media (max-width:620px){.review{flex:0 0 100%}.rev-nav{width:38px;height:38px}}
 
 /* ---------- CTA ---------- */
 .cta{background:linear-gradient(120deg,var(--emerald-d),var(--emerald));color:#fff;border-radius:24px;padding:64px 40px;text-align:center;position:relative;overflow:hidden}
@@ -468,11 +477,18 @@ body.lock{overflow:hidden}
       <p class="eyebrow">Kind Words</p>
       <h2 class="h2">Loved by Our Clients</h2>
     </div>
-    <div class="reviews">
-      <div class="review reveal"><div class="stars">★★★★★</div><div class="q">“</div><p>The fit was perfect and the finishing was even better than the pictures. Everyone asked where it was from!</p><div class="who"><span class="av">A</span><div>Client Name<small>Barat outfit</small></div></div></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><div class="q">“</div><p>Ordering on WhatsApp was so easy. They guided me on colours and delivered right on time for my Mehndi.</p><div class="who"><span class="av">S</span><div>Client Name<small>Mehndi outfit</small></div></div></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><div class="q">“</div><p>Elegant, comfortable and exactly my size. Aurea made my Nikkah day feel truly special.</p><div class="who"><span class="av">M</span><div>Client Name<small>Nikkah outfit</small></div></div></div>
+    <div class="reviews-wrap">
+      <button class="rev-nav rev-prev" type="button" aria-label="Previous reviews"><svg class="ico" viewBox="0 0 24 24" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+      <div class="reviews" id="reviewsTrack">
+        <div class="review reveal"><div class="stars">★★★★★</div><div class="q">“</div><p>I recently ordered from Aurea by A&amp;A and I'm honestly so impressed! The quality is amazing, packaging was so neat and premium, and delivery was on time. The stuff looks even better in real than in pictures. Highly recommended, will definitely order again!</p><div class="who"><span class="av">A</span><div>Verified Customer<small>WhatsApp Review</small></div></div></div>
+        <div class="review reveal"><div class="stars">★★★★★</div><div class="q">“</div><p>I recently purchased clothing from Aurea by A&amp;A and was impressed with the overall experience. The designs are stylish, comfortable, and suitable for everyday wear. The fabric quality is good, and the clothes looked similar to the pictures shown online. I would recommend Aurea by A&amp;A to anyone looking for trendy and affordable clothing online.</p><div class="who"><span class="av">S</span><div>Verified Customer<small>WhatsApp Review</small></div></div></div>
+        <div class="review reveal"><div class="stars">★★★★★</div><div class="q">“</div><p>I just received my order and I am obsessed! The dress looks even better in person than it did in their photos, and the quality is amazing for the price.</p><div class="who"><span class="av">M</span><div>Verified Customer<small>WhatsApp Review</small></div></div></div>
+        <div class="review reveal"><div class="stars">★★★★★</div><div class="q">“</div><p>Beautiful bridal designs with amazing details. Loved the collection! Highly recommended for anyone looking for something special for their big day.</p><div class="who"><span class="av">F</span><div>Verified Customer<small>WhatsApp Review</small></div></div></div>
+        <div class="review reveal"><div class="stars">★★★★★</div><div class="q">“</div><p>I got my wedding dress customized from Aurea by A&amp;A, and the experience was amazing. The dress turned out exactly how I wanted.</p><div class="who"><span class="av">H</span><div>Verified Customer<small>WhatsApp Review</small></div></div></div>
+      </div>
+      <button class="rev-nav rev-next" type="button" aria-label="Next reviews"><svg class="ico" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
     </div>
+    <div class="rev-dots" id="reviewsDots"></div>
   </div>
 </section>
 
@@ -600,7 +616,7 @@ body.lock{overflow:hidden}
    ✏️  CONFIG — change these to your real details
    ================================================================= */
 const CONFIG = {
-  whatsapp: "923157726545",       // WhatsApp number: country code + number, no "+" or leading 0
+  whatsapp: "447377409505",       // WhatsApp number: country code + number, no "+" or leading 0
   instagram:"https://www.instagram.com/aurea.by.aa?fqnt=MXZ4OHE3ZHh1czRpNg%3D%3D",
   city:     "Lahore, Pakistan",
   perPage:  12                    // products shown before "Load More"
@@ -975,6 +991,46 @@ const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.
   if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
 }), { threshold: .12 }) : null;
 $$(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+/* ---------- Reviews carousel ---------- */
+(() => {
+  const track = $("#reviewsTrack");
+  if (!track) return;
+  const cards = $$(".review", track);
+  const dotsWrap = $("#reviewsDots");
+  const visible = () => innerWidth <= 620 ? 1 : innerWidth <= 900 ? 2 : 3;
+  const pageCount = () => Math.max(1, cards.length - visible() + 1);
+  let index = 0, timer;
+
+  cards.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", `Go to review ${i + 1}`);
+    b.addEventListener("click", () => { goTo(i); restart(); });
+    dotsWrap.appendChild(b);
+  });
+
+  function clampIndex(i) { const max = pageCount() - 1; return Math.max(0, Math.min(i, max)); }
+  function goTo(i) {
+    index = clampIndex(i);
+    const card = cards[index];
+    track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: "smooth" });
+    updateDots();
+  }
+  function updateDots() {
+    $$("button", dotsWrap).forEach((b, i) => b.classList.toggle("active", i === index));
+  }
+  function next() { goTo(index + 1 >= pageCount() ? 0 : index + 1); }
+  function restart() { clearInterval(timer); timer = setInterval(next, 5000); }
+
+  $(".rev-next").addEventListener("click", () => { next(); restart(); });
+  $(".rev-prev").addEventListener("click", () => { goTo(index - 1 < 0 ? pageCount() - 1 : index - 1); restart(); });
+  track.addEventListener("mouseenter", () => clearInterval(timer));
+  track.addEventListener("mouseleave", restart);
+  addEventListener("resize", () => { updateDots(); });
+
+  updateDots();
+  restart();
+})();
 
 /* ---------- Init ---------- */
 renderChips(); renderGrid();
